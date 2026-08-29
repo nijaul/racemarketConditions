@@ -3925,3 +3925,91 @@ input:focus{
     font-size:5.5px;
   }
 }
+
+/* V4.27.1 overlay cleanup */
+.enhanced-start-gate .gate-stalls span{
+  color:transparent !important;
+  font-size:0 !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(225,221,199,.48),
+      rgba(225,221,199,.20)
+    ) !important;
+}
+
+.distance-marker b{
+  display:none !important;
+}
+
+.race-broadcast{
+  top:10px !important;
+  left:10px !important;
+  right:10px !important;
+  width:auto !important;
+  max-width:none !important;
+  min-height:28px;
+  justify-content:flex-start;
+  gap:7px !important;
+  padding:7px 10px !important;
+  border-radius:8px !important;
+  line-height:1 !important;
+  overflow:hidden;
+}
+
+.race-broadcast strong{
+  flex:0 0 auto;
+}
+
+.race-broadcast > span:not(.broadcast-live-dot):not(.broadcast-weather),
+.race-broadcast strong{
+  white-space:nowrap;
+}
+
+.race-broadcast .broadcast-weather{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.race-broadcast .broadcast-separator{
+  color:rgba(226,229,214,.30) !important;
+  flex:0 0 auto;
+}
+
+.venue-identity{
+  display:none !important;
+}
+
+.distance-marker{
+  top:65px;
+  bottom:25px;
+  opacity:.18 !important;
+}
+
+.distance-pole{
+  box-shadow:0 0 3px rgba(255,255,255,.05);
+}
+
+.track-scenery{
+  overflow:hidden;
+}
+
+@media(max-width:760px){
+  .race-broadcast{
+    left:7px !important;
+    right:7px !important;
+    top:8px !important;
+    gap:5px !important;
+    padding:6px 7px !important;
+    font-size:7px !important;
+  }
+
+  .race-broadcast strong{
+    font-size:7px !important;
+  }
+
+  .race-broadcast .broadcast-weather{
+    max-width:28vw;
+  }
+}

@@ -1,4 +1,4 @@
-const CACHE = "racemarket-v36";
+const CACHE = "racemarket-v37";
 
 const ASSETS = [
   "./",

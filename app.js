@@ -3147,7 +3147,7 @@ function setupRaceEnvironment(){
             )
         },
         (_,i)=>
-          `<span>${i+1}</span>`
+          `<span aria-hidden="true"></span>`
       ).join("")}
     </div>
     <div class="gate-bar"></div>
@@ -3182,8 +3182,10 @@ function setupRaceEnvironment(){
           position;
 
         marker.innerHTML=`
-          <span class="distance-pole"></span>
-          <b>${label}</b>
+          <span
+            class="distance-pole"
+            aria-label="${label}"
+          ></span>
         `;
 
         track.appendChild(
@@ -3217,15 +3219,19 @@ function setupRaceEnvironment(){
     <strong>
       ${state.profile?.track||"RACECOURSE"}
     </strong>
+    <span class="broadcast-separator">•</span>
     <span>
       ${state.profile?.distance||""}
     </span>
+    <span class="broadcast-separator">•</span>
     <span>
       ${state.profile?.surface||""}
     </span>
+    <span class="broadcast-separator">•</span>
     <span>
       ${state.trackCondition?.name||"Good"}
     </span>
+    <span class="broadcast-separator">•</span>
     <span class="broadcast-weather">
       ${state.weather?.atmosphere||"Clear skies"}
     </span>
@@ -3274,44 +3280,14 @@ function setupRaceEnvironment(){
     );
   }
 
-  let venueBadge=
+  const oldVenueBadge=
     track.querySelector(
       ".venue-identity"
     );
 
-  if(!venueBadge){
-    venueBadge=
-      document.createElement(
-        "div"
-      );
-
-    venueBadge.className=
-      "venue-identity";
-
-    track.appendChild(
-      venueBadge
-    );
+  if(oldVenueBadge){
+    oldVenueBadge.remove();
   }
-
-  const venueVisual=
-    VENUE_VISUALS[
-      state.profile?.track
-    ]||
-    {
-      short:"RACE",
-      skyline:"Racecourse"
-    };
-
-  venueBadge.innerHTML=`
-    <span class="venue-monogram">
-      ${venueVisual.short||"RACE"}
-    </span>
-
-    <span>
-      <b>${state.profile?.track||"Racecourse"}</b>
-      <em>${venueVisual.skyline||"Racecourse"}</em>
-    </span>
-  `;
 }
 
 function renderVisualTrack(){
